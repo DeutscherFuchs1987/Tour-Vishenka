@@ -1,8 +1,8 @@
 <?php
 
-$channelUrl   = 'https://max.ru/id5503075509_biz';                 // канал «ТурВишенка» в MAX
+$channelUrl   = 'https://max.ru/id5503075509_biz/AaICV_H6Xnw';     // общий переход в MAX
 $communityUrl = 'https://max.ru/omsktur';                          // канал «Ехать Отдыхать» в MAX
-$calendarUrl  = 'https://max.ru/id5503075509_biz/AaG-4BHXFuE';     // календарь вылетов с кэшбэком
+$calendarUrl  = 'https://max.ru/id5503075509_biz/AaIX4ufhCnk';     // туры и календарь вылетов
 $siteUrl      = 'https://www.omsktour.ru';
 $pageUrl      = 'https://www.omsktour.ru/turvishenka/';            // адрес этой страницы (для SEO/OG)
 $phoneDisplay = '+7 (3812) 43-38-38';
@@ -10,6 +10,7 @@ $phoneHref    = '+73812433838';
 $email        = 'info@omsktour.ru';
 $metrikaId    = '10094590';                                        // ID Яндекс.Метрики сайта
 $pageUrl      = rtrim($pageUrl, '/') . '/';
+$maxAttrs     = 'onclick="ym(' . (int)$metrikaId . ',\'reachGoal\',\'turvishenka_max\');" target="_blank" rel="noopener"';
 
 $cashbackPercent = 10;         // размер кэшбэка
 $certDays        = 5;          // через сколько дней после тура выдаём сертификат
@@ -1199,7 +1200,7 @@ input[type="range"]::-moz-range-thumb{
         <?= icon('phone') ?>
         <span><?= e($phoneDisplay) ?></span>
       </a>
-      <a class="btn btn--primary header__cta" href="https://max.ru/id5503075509_biz/AaICV_H6Xnw" data-track="header_max">
+      <a class="btn btn--primary header__cta" href="<?= e($channelUrl) ?>" <?= $maxAttrs ?> data-track="header_max">
         Перейти в MAX <?= icon('arrow-right') ?>
       </a>
       <button class="burger" id="burger" type="button" aria-label="Открыть меню" aria-controls="mobileNav" aria-expanded="false">
@@ -1214,7 +1215,7 @@ input[type="range"]::-moz-range-thumb{
     <a href="#spend">Куда потратить</a>
     <a href="#about">Команда</a>
     <a class="mobile-nav__phone" href="tel:<?= e($phoneHref) ?>" data-track="phone_mobile_menu"><?= icon('phone') ?> <?= e($phoneDisplay) ?></a>
-    <a class="btn btn--primary" href="<?= e($channelUrl) ?>" data-track="mobile_menu_max">Перейти в MAX <?= icon('arrow-right') ?></a>
+    <a class="btn btn--primary" href="<?= e($channelUrl) ?>" <?= $maxAttrs ?> data-track="mobile_menu_max">Перейти в MAX <?= icon('arrow-right') ?></a>
   </div>
 </header>
 
@@ -1230,7 +1231,7 @@ input[type="range"]::-moz-range-thumb{
         <p class="hero__sub">Выбирайте тур из программы месяца — вернём <b>10% стоимости</b> сертификатом на следующую поездку.</p>
 
         <div class="hero__actions">
-          <a class="btn btn--primary btn--lg" href="<?= e($channelUrl) ?>" data-track="hero_max">
+          <a class="btn btn--primary btn--lg" href="<?= e($channelUrl) ?>" <?= $maxAttrs ?> data-track="hero_max">
             Перейти в MAX <?= icon('arrow-right') ?>
           </a>
           <a class="btn btn--outline btn--lg" href="#how">
@@ -1286,7 +1287,7 @@ input[type="range"]::-moz-range-thumb{
           <div class="next-flight__cell"><b id="cd-m">00</b><span>минут</span></div>
           <div class="next-flight__cell"><b id="cd-s">00</b><span>секунд</span></div>
         </div>
-        <a class="btn btn--primary btn--lg next-flight__btn" href="<?= e($calendarUrl) ?>" data-track="next_flight_max">
+        <a class="btn btn--primary btn--lg next-flight__btn" href="<?= e($calendarUrl) ?>" <?= $maxAttrs ?> data-track="next_flight_max">
           Смотреть в MAX <?= icon('arrow-right') ?>
         </a>
       </div>
@@ -1332,7 +1333,7 @@ input[type="range"]::-moz-range-thumb{
               <li><?= icon('moon') ?><span><?= (int)$tour['nights'] ?> <?= nights_word((int)$tour['nights']) ?></span></li>
               <li><?= icon('plane') ?><span><?= e($tour['operator']) ?></span></li>
             </ul>
-            <a class="btn btn--outline tour__btn" href="<?= e($calendarUrl) ?>" data-track="tour_<?= $index + 1 ?>">
+            <a class="btn btn--outline tour__btn" href="<?= e($calendarUrl) ?>" <?= $maxAttrs ?> data-track="tour_<?= $index + 1 ?>">
               <span>Подробнее о туре</span><?= icon('arrow-right') ?>
             </a>
           </div>
@@ -1347,7 +1348,7 @@ input[type="range"]::-moz-range-thumb{
           <b>Все вылеты и условия — в MAX</b>
           <span>Новые программы, свободные места и ответы менеджера — в канале «ТурВишенка».</span>
         </div>
-        <a class="btn btn--yellow btn--lg" href="<?= e($channelUrl) ?>" data-track="tours_max">
+        <a class="btn btn--yellow btn--lg" href="<?= e($calendarUrl) ?>" <?= $maxAttrs ?> data-track="tours_max">
           Перейти в MAX <?= icon('arrow-right') ?>
         </a>
       </div>
@@ -1407,7 +1408,7 @@ input[type="range"]::-moz-range-thumb{
           <b id="calcCert" aria-live="polite"><?= $certExample ?> ₽</b>
           <span class="calc__result-note"><?= (int)$cashbackPercent ?>% от стоимости тура</span>
           <span class="calc__result-badge"><?= icon('gift') ?> Сертификат на следующий отдых</span>
-          <a class="btn btn--yellow calc__cta" href="<?= e($channelUrl) ?>" data-track="calc_max">
+          <a class="btn btn--yellow calc__cta" href="<?= e($channelUrl) ?>" <?= $maxAttrs ?> data-track="calc_max">
             Перейти в MAX <?= icon('arrow-right') ?>
           </a>
           <img class="calc__logo" src="assets/logo-white.png" alt="" width="64" height="65">
@@ -1441,7 +1442,7 @@ input[type="range"]::-moz-range-thumb{
           <?= icon('info') ?>
           <span><b>Сертификат можно использовать частично</b> — остаток сохранится до окончания срока действия. Обменять на деньги нельзя.</span>
         </div>
-        <a class="btn btn--primary" href="<?= e($channelUrl) ?>" data-track="spend_max">
+        <a class="btn btn--primary" href="<?= e($calendarUrl) ?>" <?= $maxAttrs ?> data-track="spend_max">
           Подобрать тур в MAX <?= icon('arrow-right') ?>
         </a>
       </div>
@@ -1456,7 +1457,7 @@ input[type="range"]::-moz-range-thumb{
           <div class="trust__intro reveal">
             <h2>Отправили на отдых более 5000 омичей за 20+ лет</h2>
             <p>ТурВишенка — проект компании «Омсктур». С 2002 года подбираем туры, бронируем отели и билеты, организуем экскурсии и санаторный отдых.</p>
-            <a class="btn btn--yellow btn--lg" href="<?= e($channelUrl) ?>" data-track="trust_max">
+            <a class="btn btn--yellow btn--lg" href="<?= e($channelUrl) ?>" <?= $maxAttrs ?> data-track="trust_max">
               Перейти в MAX <?= icon('arrow-right') ?>
             </a>
           </div>
@@ -1499,7 +1500,7 @@ input[type="range"]::-moz-range-thumb{
 
       <div class="team-note reveal">
         <span><b>И ещё более 10 турменеджеров в команде.</b> Напишите — подскажем по туру и кэшбэку.</span>
-        <a class="btn btn--primary btn--lg" href="<?= e($channelUrl) ?>" data-track="team_max">
+        <a class="btn btn--primary btn--lg" href="<?= e($channelUrl) ?>" <?= $maxAttrs ?> data-track="team_max">
           Написать в MAX <?= icon('arrow-right') ?>
         </a>
       </div>
@@ -1516,7 +1517,7 @@ input[type="range"]::-moz-range-thumb{
       </div>
 
       <div class="projects">
-        <a class="project reveal" href="<?= e($channelUrl) ?>" target="_blank" rel="noopener" data-track="project_turvishenka">
+        <a class="project reveal" href="<?= e($channelUrl) ?>" <?= $maxAttrs ?> data-track="project_turvishenka">
           <span class="project__icon"><img src="assets/logo-color.png" alt="" width="48" height="49"></span>
           <div>
             <h3>ТурВишенка</h3>
@@ -1525,7 +1526,7 @@ input[type="range"]::-moz-range-thumb{
           </div>
         </a>
 
-        <a class="project reveal" style="--d:.07s" href="<?= e($communityUrl) ?>" target="_blank" rel="noopener" data-track="project_ehat">
+        <a class="project reveal" style="--d:.07s" href="<?= e($communityUrl) ?>" <?= $maxAttrs ?> data-track="project_ehat">
           <span class="project__icon project__icon--image"><img src="assets/omsktour-max.webp" alt="Ехать Отдыхать — канал Омсктур в MAX" width="80" height="80" loading="lazy"></span>
           <div>
             <h3>Ехать Отдыхать</h3>
@@ -1544,10 +1545,10 @@ input[type="range"]::-moz-range-thumb{
           <h2>Получите 10% на следующий отдых</h2>
           <p>Подписывайтесь на «ТурВишенку» — новые программы и условия кэшбэка в MAX.</p>
           <div class="final__actions">
-            <a class="btn btn--yellow btn--lg" href="<?= e($channelUrl) ?>" data-track="final_max">
+            <a class="btn btn--yellow btn--lg" href="<?= e($channelUrl) ?>" <?= $maxAttrs ?> data-track="final_max">
               Перейти в MAX <?= icon('arrow-right') ?>
             </a>
-            <a class="btn btn--ghost-light btn--lg" href="<?= e($calendarUrl) ?>" data-track="final_calendar">
+            <a class="btn btn--ghost-light btn--lg" href="<?= e($calendarUrl) ?>" <?= $maxAttrs ?> data-track="final_calendar">
               Календарь вылетов
             </a>
           </div>
@@ -1612,7 +1613,7 @@ input[type="range"]::-moz-range-thumb{
       <b>Кэшбэк 10% на следующий отдых</b>
       <span>Сертификатом от «Омсктур» после поездки</span>
     </div>
-    <a class="btn btn--yellow" href="<?= e($channelUrl) ?>" data-track="sticky_max">Перейти в MAX <?= icon('arrow-right') ?></a>
+    <a class="btn btn--yellow" href="<?= e($channelUrl) ?>" <?= $maxAttrs ?> data-track="sticky_max">Перейти в MAX <?= icon('arrow-right') ?></a>
   </div>
 </div>
 
@@ -1630,10 +1631,10 @@ input[type="range"]::-moz-range-thumb{
 
   /* ---------- Аналитика ---------- */
   window.dataLayer = window.dataLayer || [];
-  function track(event, params) {
+  function track(event, params, sendGoal) {
     var data = Object.assign({event: event, page: 'turvishenka'}, params || {});
     window.dataLayer.push(data);
-    if (MI && window.ym) {
+    if (sendGoal !== false && MI && window.ym) {
       try { window.ym(MI, 'reachGoal', event); } catch (e) {}
     }
   }
@@ -1642,7 +1643,8 @@ input[type="range"]::-moz-range-thumb{
   document.addEventListener('click', function (event) {
     var el = event.target.closest('[data-track]');
     if (!el) return;
-    track('turvishenka_' + el.getAttribute('data-track'));
+    var isMaxLink = el.closest('a[href*="max.ru"]');
+    track('turvishenka_' + el.getAttribute('data-track'), {}, !isMaxLink);
   });
 
   /* ---------- UTM для ссылок в MAX ---------- */

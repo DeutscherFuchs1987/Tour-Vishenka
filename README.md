@@ -45,6 +45,7 @@ php -S 0.0.0.0:8000
 
 - Просмотр страницы: событие `turvishenka_view`.
 - Клики по кнопкам и ссылкам: `data-track` → `turvishenka_*`.
+- Все переходы в MAX: цель `turvishenka_max`.
 - Телефон: `turvishenka_phone_header`, `turvishenka_phone_mobile_menu`, `turvishenka_phone_footer`.
 - UTM-метки автоматически передаются в ссылки MAX.
 
