@@ -1195,11 +1195,11 @@ input[type="range"]::-moz-range-thumb{
     </nav>
 
     <div class="header__actions">
-      <a class="header__phone" href="tel:<?= e($phoneHref) ?>">
+      <a class="header__phone" href="tel:<?= e($phoneHref) ?>" data-track="phone_header">
         <?= icon('phone') ?>
         <span><?= e($phoneDisplay) ?></span>
       </a>
-      <a class="btn btn--primary header__cta" href="<?= e($channelUrl) ?>" data-track="header_max">
+      <a class="btn btn--primary header__cta" href="https://max.ru/id5503075509_biz/AaICV_H6Xnw" data-track="header_max">
         Перейти в MAX <?= icon('arrow-right') ?>
       </a>
       <button class="burger" id="burger" type="button" aria-label="Открыть меню" aria-controls="mobileNav" aria-expanded="false">
@@ -1213,7 +1213,7 @@ input[type="range"]::-moz-range-thumb{
     <a href="#how">Как это работает</a>
     <a href="#spend">Куда потратить</a>
     <a href="#about">Команда</a>
-    <a class="mobile-nav__phone" href="tel:<?= e($phoneHref) ?>"><?= icon('phone') ?> <?= e($phoneDisplay) ?></a>
+    <a class="mobile-nav__phone" href="tel:<?= e($phoneHref) ?>" data-track="phone_mobile_menu"><?= icon('phone') ?> <?= e($phoneDisplay) ?></a>
     <a class="btn btn--primary" href="<?= e($channelUrl) ?>" data-track="mobile_menu_max">Перейти в MAX <?= icon('arrow-right') ?></a>
   </div>
 </header>
@@ -1305,8 +1305,8 @@ input[type="range"]::-moz-range-thumb{
     <div class="wrap">
       <div class="tours__head">
         <div>
-          <h2>Ближайшие вылеты с кэшбэком</h2>
-          <p>Одна программа в месяц с вылетом из Омска. Выбирайте тур — возвращаем 10% на следующий отдых.</p>
+          <h2>Календарь вылетов с кэшбэком</h2>
+          <p>Выбирайте тур — возвращаем 10% на следующий отдых.</p>
         </div>
         <div class="tours__nav" aria-label="Листать туры">
           <button class="tours__arrow" id="toursPrev" type="button" aria-label="Предыдущий тур"><?= icon('arrow-left') ?></button>
@@ -1360,7 +1360,6 @@ input[type="range"]::-moz-range-thumb{
     <div class="wrap">
       <div class="section__head reveal">
         <h2>Как получить кэшбэк 10%</h2>
-        <p>Четыре простых шага — без анкет, взносов и сложных условий.</p>
       </div>
 
       <div class="steps">
@@ -1423,7 +1422,6 @@ input[type="range"]::-moz-range-thumb{
     <div class="wrap">
       <div class="section__head reveal">
         <h2>Куда потратить сертификат?</h2>
-        <p>Туры, отели, билеты, санатории и экскурсии от ООО «Омсктур» — используйте сертификат на следующий отдых.</p>
       </div>
 
       <div class="spend__grid">
@@ -1456,7 +1454,7 @@ input[type="range"]::-moz-range-thumb{
       <div class="wrap">
         <div class="trust__layout">
           <div class="trust__intro reveal">
-            <h2>20+ лет и 5000+ омичей</h2>
+            <h2>Отправили на отдых более 5000 омичей за 20+ лет</h2>
             <p>ТурВишенка — проект компании «Омсктур». С 2002 года подбираем туры, бронируем отели и билеты, организуем экскурсии и санаторный отдых.</p>
             <a class="btn btn--yellow btn--lg" href="<?= e($channelUrl) ?>" data-track="trust_max">
               Перейти в MAX <?= icon('arrow-right') ?>
@@ -1554,7 +1552,6 @@ input[type="range"]::-moz-range-thumb{
             </a>
           </div>
         </div>
-        <div class="final__sticker"><b>10%</b><span>кэшбэк</span></div>
         <svg class="final__waves" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true">
           <path d="M0,62 C210,12 390,108 610,72 C830,36 1020,86 1200,44 L1200,120 L0,120 Z" fill="#251D35"/>
           <path d="M0,86 C230,54 420,110 640,90 C860,70 1040,104 1200,76 L1200,120 L0,120 Z" fill="#69BBA5"/>
@@ -1594,7 +1591,7 @@ input[type="range"]::-moz-range-thumb{
       <div>
         <h4>Контакты</h4>
         <div class="footer__contacts">
-          <span class="footer__contact"><?= icon('phone') ?><a href="tel:<?= e($phoneHref) ?>"><?= e($phoneDisplay) ?></a></span>
+          <span class="footer__contact"><?= icon('phone') ?><a href="tel:<?= e($phoneHref) ?>" data-track="phone_footer"><?= e($phoneDisplay) ?></a></span>
           <span class="footer__contact"><?= icon('mail') ?><a href="mailto:<?= e($email) ?>"><?= e($email) ?></a></span>
           <span class="footer__contact"><?= icon('map-pin') ?><span>г. Омск, пр. Маркса, 4 (Дом Союзов), офисы 109, 111</span></span>
           <span class="footer__contact"><?= icon('building') ?><span>ул. Герцена, 3</span></span>
@@ -1628,7 +1625,7 @@ input[type="range"]::-moz-range-thumb{
   var NEXT_FLIGHT  = <?= (int)$nextTourTs ?>;
   var CASHBACK     = <?= (int)$cashbackPercent ?>;
   var UTM          = <?= json_encode($utm, JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE) ?>;
-  var MI           = <?= json_encode($metrikaId) ?>;
+  var MI           = <?= (int)$metrikaId ?>;
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ---------- Аналитика ---------- */
