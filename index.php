@@ -294,7 +294,7 @@ $jsonLd = json_encode([
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ТурВишенка — туры с кэшбэком 10% на следующий отдых | Омсктур</title>
+<title>ТурВишенка — туры с кэшбэком 10% на следующий отдых</title>
 <meta name="description" content="Покупайте тур из полётной программы месяца и возвращайте 10% сертификатом на следующий отдых. Таиланд, Египет, Турция. Проект ООО «Омсктур».">
 <meta name="theme-color" content="#FFF6ED">
 <link rel="canonical" href="<?= e($pageUrl) ?>">
@@ -1396,8 +1396,8 @@ input[type="range"]::-moz-range-thumb{
               <label for="calcRange">Стоимость тура</label>
               <output id="calcPrice" for="calcRange"><?= money($examplePrice) ?> ₽</output>
             </div>
-            <input type="range" id="calcRange" min="50000" max="500000" step="10000" value="<?= (int)$examplePrice ?>">
-            <div class="calc__scale"><span>50 000 ₽</span><span>500 000 ₽</span></div>
+            <input type="range" id="calcRange" min="50000" max="1000000" step="10000" value="<?= (int)$examplePrice ?>">
+            <div class="calc__scale"><span>50 000 ₽</span><span>1 000 000 ₽</span></div>
           </div>
         </div>
         <div class="calc__result">
