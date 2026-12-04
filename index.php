@@ -314,7 +314,7 @@ $jsonLd = json_encode([
 
 <link rel="icon" type="image/png" href="assets/logo-color.png">
 <link rel="apple-touch-icon" href="assets/logo-color.png">
-<link rel="preload" as="image" href="assets/hero-beach.jpg">
+<link rel="preload" as="image" href="assets/hero-beach-badge.webp">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -619,13 +619,12 @@ p{font-weight:400}
 
 .hero__photo{
   position:relative;overflow:hidden;border-radius:36px;
-  aspect-ratio:5/6;
+  aspect-ratio:3/4;
   background:var(--plum);
   box-shadow:0 30px 70px rgba(37,29,53,.24);
 }
 .hero__photo>img{width:100%;height:100%;object-fit:cover}
-.hero__photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(37,29,53,.24) 0%,rgba(37,29,53,0) 32%,rgba(37,29,53,0) 55%,rgba(37,29,53,.58) 100%)}
-.hero__photo .sticker{position:absolute;top:18px;right:18px;z-index:2}
+.hero__photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(37,29,53,0) 0%,rgba(37,29,53,0) 55%,rgba(37,29,53,.62) 100%)}
 .photo-top{position:absolute;top:18px;left:18px;right:18px;z-index:2;display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
 .photo-tag{
   display:inline-flex;align-items:center;gap:7px;
@@ -635,16 +634,6 @@ p{font-weight:400}
   -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
 }
 .photo-tag i{width:7px;height:7px;border-radius:50%;background:var(--cherry);display:block}
-.sticker{
-  display:flex;flex-direction:column;align-items:center;justify-content:center;
-  width:88px;height:88px;border-radius:50%;
-  background:var(--yellow);color:var(--plum);
-  border:2px dashed rgba(37,29,53,.25);
-  box-shadow:0 12px 30px rgba(37,29,53,.25);
-  transform:rotate(8deg);
-}
-.sticker b{font-size:30px;font-weight:700;line-height:1;letter-spacing:-.04em}
-.sticker span{margin-top:2px;font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
 .flight-card{
   position:absolute;left:18px;right:18px;bottom:18px;z-index:2;
   display:flex;align-items:center;justify-content:space-between;gap:12px;
@@ -1060,7 +1049,7 @@ input[type="range"]::-moz-range-thumb{
   .hero__grid{grid-template-columns:1fr;gap:42px}
   .hero__content{max-width:720px}
   .hero__media{max-width:560px;margin:0 auto}
-  .hero__photo{aspect-ratio:4/3}
+  .hero__photo{aspect-ratio:3/4}
   .about{grid-template-columns:1fr;gap:40px}
   .about__media{max-width:640px}
   .calc{grid-template-columns:1fr}
@@ -1105,9 +1094,7 @@ input[type="range"]::-moz-range-thumb{
   .countdown__cell{min-width:38px}
   .countdown__cell b{font-size:20px}
   .hero__rays{display:none}
-  .hero__photo{aspect-ratio:4/5;border-radius:28px}
-  .sticker{width:78px;height:78px}
-  .sticker b{font-size:26px}
+  .hero__photo{aspect-ratio:3/4;border-radius:28px}
   .tours__head{flex-direction:column;align-items:flex-start;gap:18px}
   .tour{flex-basis:86%}
   .steps{grid-template-columns:1fr}
@@ -1260,8 +1247,8 @@ input[type="range"]::-moz-range-thumb{
       <div class="hero__media reveal">
         <div class="hero__rays" aria-hidden="true"><i></i><i></i><i></i></div>
         <div class="hero__photo">
-          <img src="assets/hero-beach.jpg" alt="Пляж Ката на Пхукете — направление полётной программы" width="1044" height="578">
-          <div class="sticker"><b><?= (int)$cashbackPercent ?>%</b><span>кэшбэк</span></div>
+          <img src="assets/hero-beach-badge.webp" alt="Пляж Ката на Пхукете — тур с кэшбэком 10%" width="1086" height="1448">
+          
           <a class="flight-card" href="#tours" aria-label="Смотреть ближайшие вылеты">
             <span>
               <span class="flight-card__kicker"><?= e($nextTour['month']) ?> · Омск</span>
@@ -1499,7 +1486,7 @@ input[type="range"]::-moz-range-thumb{
       </div>
 
       <div class="team-note reveal">
-        <span><b>И ещё более 10 турменеджеров в команде.</b> Напишите — подскажем по туру и кэшбэку.</span>
+        <span>Напишите — подскажем по туру и кэшбэку.</span>
         <a class="btn btn--primary btn--lg" href="<?= e($channelUrl) ?>" <?= $maxAttrs ?> data-track="team_max">
           Написать в MAX <?= icon('arrow-right') ?>
         </a>
