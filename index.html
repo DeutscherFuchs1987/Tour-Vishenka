@@ -376,19 +376,20 @@ p{font-weight:400}
 .flight-card{
   position:absolute;left:18px;right:18px;bottom:18px;z-index:2;
   display:flex;align-items:center;justify-content:space-between;gap:12px;
-  padding:15px 16px;border-radius:18px;
-  background:rgba(255,255,255,.95);
+  padding:18px 20px;border-radius:20px;
+  background:rgba(255,255,255,.97);
+  box-shadow:0 14px 30px rgba(37,29,53,.18);
   -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
 }
-.flight-card__kicker{display:block;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--cherry-dark)}
-.flight-card b{display:block;margin:4px 0 3px;font-size:20px;font-weight:600;line-height:1.2}
-.flight-card__meta{font-size:14px;color:var(--muted)}
+.flight-card__kicker{display:block;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--cherry-dark)}
+.flight-card b{display:block;margin:5px 0 4px;font-size:25px;font-weight:700;line-height:1.18}
+.flight-card__meta{font-size:15px;color:var(--muted)}
 .flight-card__go{
   display:grid;place-items:center;flex:0 0 auto;
-  width:42px;height:42px;border-radius:50%;
+  width:48px;height:48px;border-radius:50%;
   background:var(--cherry);color:#fff;transition:background .2s,transform .2s;
 }
-.flight-card__go svg{width:18px;height:18px}
+.flight-card__go svg{width:20px;height:20px}
 .flight-card__go:hover{background:var(--cherry-dark);transform:translateX(3px)}
 .hero__rays{position:absolute;left:-24px;top:-18px;z-index:3;display:flex;gap:5px;transform:rotate(-16deg)}
 .hero__rays i{display:block;width:8px;height:32px;border-radius:999px;background:var(--yellow)}
@@ -433,9 +434,10 @@ p{font-weight:400}
 }
 .tour__flag{
   position:absolute;top:13px;right:13px;z-index:2;
-  padding:7px 11px;border-radius:999px;
+  padding:8px 13px;border-radius:999px;
   background:var(--cherry);color:#fff;
-  font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+  box-shadow:0 6px 16px rgba(229,45,79,.3);
+  font-size:13px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;
 }
 .tour__body{display:flex;flex-direction:column;flex:1;padding:20px 22px 22px;background:var(--cream-2)}
 .tour__kicker{font-size:14px;font-weight:500;letter-spacing:.03em;text-transform:uppercase;color:var(--mint-dark)}
@@ -535,11 +537,12 @@ input[type="range"]::-moz-range-thumb{
 .calc__result-badge{
   position:relative;z-index:1;
   display:inline-flex;align-items:center;gap:8px;align-self:flex-start;
-  margin-top:24px;padding:10px 14px;border-radius:999px;
-  background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.22);
-  font-size:14px;
+  margin-top:22px;padding:12px 18px;border-radius:999px;
+  background:#fff;color:var(--cherry-dark);
+  font-size:16px;font-weight:600;
+  box-shadow:0 8px 20px rgba(0,0,0,.16);
 }
-.calc__result-badge svg{width:18px;height:18px}
+.calc__result-badge svg{width:20px;height:20px}
 .calc__cta{position:relative;z-index:2;align-self:flex-start;margin-top:16px;min-height:50px;padding:12px 22px;font-size:17px}
 .calc__logo{position:absolute;right:22px;bottom:16px;width:64px;opacity:.13;z-index:0}
 
@@ -883,7 +886,7 @@ input[type="range"]::-moz-range-thumb{
   .benefit__item b{font-size:20px}
   .benefit__label{font-size:11px}
   .photo-tag{font-size:12px}
-  .flight-card b{font-size:18px}
+  .flight-card b{font-size:21px}
   .tours__note{font-size:15px}
   .stat b{font-size:40px}
   .stat > span{font-size:15px}
