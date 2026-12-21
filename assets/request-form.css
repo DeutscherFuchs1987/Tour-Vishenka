@@ -2,13 +2,24 @@
 body.modal-open{overflow:hidden}
 
 .hero__request-link{
-  display:inline-flex;align-items:center;gap:6px;
-  margin-top:16px;padding:0;border:0;background:none;
-  color:var(--cherry-dark);font:inherit;font-size:16px;font-weight:600;line-height:1.4;
-  text-align:left;text-decoration:underline;text-underline-offset:4px;cursor:pointer;
-  transition:color .2s;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  margin-top:18px;padding:12px 18px;
+  border:2px solid rgba(37,29,53,.1);border-radius:16px;
+  background:var(--yellow);color:var(--plum);
+  font:inherit;font-size:18px;font-weight:700;line-height:1.25;
+  text-align:left;cursor:pointer;
+  box-shadow:0 10px 26px rgba(255,200,87,.42),inset 0 -2px 0 rgba(37,29,53,.08);
+  transition:background .2s,transform .2s,box-shadow .2s;
 }
-.hero__request-link:hover{color:var(--plum)}
+.hero__request-link::before{
+  content:"";flex:0 0 auto;width:20px;height:20px;background:currentColor;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+.hero__request-link::after{content:"→";font-size:22px;line-height:1;transition:transform .2s}
+.hero__request-link:hover{background:#FFD37A;transform:translateY(-2px);box-shadow:0 14px 32px rgba(255,200,87,.5),inset 0 -2px 0 rgba(37,29,53,.08)}
+.hero__request-link:hover::after{transform:translateX(4px)}
+.hero__request-link:focus-visible{outline:3px solid var(--cherry);outline-offset:3px}
 
 .request-modal{
   position:fixed;inset:0;z-index:300;margin:auto;
@@ -96,5 +107,5 @@ body.modal-open{overflow:hidden}
   .request-field input:not([type="checkbox"]),.request-field select,.request-field textarea{font-size:16px}
   .request-success h3{font-size:28px}
   .request-success p{font-size:16.5px}
-  .hero__request-link{font-size:15px}
+  .hero__request-link{width:100%;margin-top:16px;padding:12px 16px;font-size:16.5px}
 }

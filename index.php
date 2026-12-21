@@ -1160,7 +1160,7 @@ input[type="range"]::-moz-range-thumb{
   .final h2{font-size:34px}
 }
 </style>
-<link rel="stylesheet" href="assets/request-form.css">
+<link rel="stylesheet" href="assets/request-form.css?v=2">
 </head>
 <body>
 <a class="skip-link" href="#main">Перейти к содержанию</a>
