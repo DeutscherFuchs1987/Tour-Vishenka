@@ -963,7 +963,7 @@ input[type="range"]::-moz-range-thumb{
   box-shadow:0 30px 70px rgba(37,29,53,.2);
 }
 .final::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(37,29,53,.94) 0%,rgba(37,29,53,.72) 48%,rgba(37,29,53,.18) 100%)}
-.final__content{position:relative;z-index:2;max-width:620px}
+.final__content{position:relative;z-index:2;max-width:760px}
 .final h2{margin-bottom:14px;font-size:clamp(38px,4.4vw,54px);color:#fff}
 .final p{max-width:520px;margin-bottom:26px;font-size:19px;line-height:1.55;color:rgba(255,255,255,.9)}
 .final__actions{display:flex;flex-wrap:wrap;gap:12px}
@@ -1137,7 +1137,7 @@ input[type="range"]::-moz-range-thumb{
   .sticky__text b{font-size:19px}
   .sticky__text span{display:block;font-size:14px;white-space:normal}
   .sticky .btn{width:100%;min-height:54px;font-size:19px;justify-content:space-between}
-  .footer{padding-bottom:150px}
+  .footer{padding-bottom:250px}
 }
 @media(max-width:460px){
   .header__phone{display:none}
@@ -1160,6 +1160,7 @@ input[type="range"]::-moz-range-thumb{
   .final h2{font-size:34px}
 }
 </style>
+<link rel="stylesheet" href="assets/request-form.css">
 </head>
 <body>
 <a class="skip-link" href="#main">Перейти к содержанию</a>
@@ -1225,6 +1226,8 @@ input[type="range"]::-moz-range-thumb{
             Как это работает <?= icon('arrow-down') ?>
           </a>
         </div>
+
+        <button class="hero__request-link" type="button" data-open-request data-track="hero_request">Не получается перейти в MAX? Оставьте заявку</button>
 
         <div class="benefit">
           <div class="benefit__label"><?= icon('sparkles') ?> Пример выгоды</div>
@@ -1530,11 +1533,12 @@ input[type="range"]::-moz-range-thumb{
       <div class="final reveal">
         <div class="final__content">
           <h2>Получите 10% на следующий отдых</h2>
-          <p>Подписывайтесь на «ТурВишенку» — новые программы и условия кэшбэка в MAX.</p>
+          <p>Подписывайтесь на «ТурВишенку» или оставьте заявку — менеджер подберёт тур и расскажет про кэшбэк 10%.</p>
           <div class="final__actions">
             <a class="btn btn--yellow btn--lg" href="<?= e($channelUrl) ?>" <?= $maxAttrs ?> data-track="final_max">
               Перейти в MAX <?= icon('arrow-right') ?>
             </a>
+            <button class="btn btn--light btn--lg" type="button" data-open-request data-track="final_request">Оставить заявку</button>
             <a class="btn btn--ghost-light btn--lg" href="<?= e($calendarUrl) ?>" <?= $maxAttrs ?> data-track="final_calendar">
               Календарь вылетов
             </a>
@@ -1594,12 +1598,90 @@ input[type="range"]::-moz-range-thumb{
   </div>
 </footer>
 
+<dialog class="request-modal" id="requestModal" aria-labelledby="requestModalTitle">
+  <div class="request-modal__inner">
+    <button class="request-modal__close" type="button" data-close-request aria-label="Закрыть">&times;</button>
+    <div class="request-modal__head">
+      <span class="request-modal__kicker">Заявка на подбор тура</span>
+      <h2 id="requestModalTitle">Не получается перейти в MAX?</h2>
+      <p>Оставьте заявку — менеджер «Омсктур» свяжется с вами, подберёт тур и расскажет про кэшбэк 10%.</p>
+    </div>
+
+    <form class="request-form" id="requestForm" novalidate>
+      <div class="request-form__grid">
+        <label class="request-field request-field--full">
+          <span>Ваше имя <i>*</i></span>
+          <input type="text" id="reqName" name="NAME" autocomplete="name" placeholder="Например, Анна" required>
+          <small class="request-field__error" data-error-for="NAME"></small>
+        </label>
+
+        <label class="request-field">
+          <span>Способ связи <i>*</i></span>
+          <select id="reqType" name="TYPE" required>
+            <option value="256">Перезвонить по телефону</option>
+            <option value="257">Написать в Telegram</option>
+            <option value="258">Написать в Max</option>
+          </select>
+        </label>
+
+        <label class="request-field" id="reqPhoneField">
+          <span>Телефон <i>*</i></span>
+          <input type="tel" id="reqPhone" name="PHONE" inputmode="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" required>
+          <small class="request-field__error" data-error-for="PHONE"></small>
+        </label>
+
+        <label class="request-field" id="reqTelegramField" hidden>
+          <span>Никнейм в Telegram <i>*</i></span>
+          <input type="text" id="reqTelegram" name="TELEGRAM" autocomplete="off" placeholder="@username">
+          <small class="request-field__error" data-error-for="TELEGRAM"></small>
+        </label>
+
+        <label class="request-field request-field--full">
+          <span>Направление</span>
+          <select id="reqDirection" name="DIRECTION">
+            <option value="">Выберите направление</option>
+            <option value="Таиланд">Таиланд</option>
+            <option value="Египет">Египет</option>
+            <option value="Турция">Турция</option>
+          </select>
+        </label>
+
+        <label class="request-field request-field--full">
+          <span>Пожелания</span>
+          <textarea id="reqQuestion" name="QUESTION" rows="4" maxlength="1000" placeholder="Даты, бюджет, отель, город вылета — всё, что важно"></textarea>
+        </label>
+      </div>
+
+      <label class="request-agreement" for="reqAgreement">
+        <input type="checkbox" id="reqAgreement" name="AGREEMENT" required>
+        <span>Я согласен на <a href="https://www.omsktour.ru/prices/politika.php" target="_blank" rel="noopener">обработку моих персональных данных</a></span>
+      </label>
+      <small class="request-field__error" data-error-for="AGREEMENT"></small>
+
+      <div class="request-form__alert" id="requestFormAlert" role="alert" hidden></div>
+
+      <button class="btn btn--primary btn--lg request-form__submit" id="requestSubmit" type="submit">Отправить заявку</button>
+      <p class="request-form__note">Заявка бесплатная. Менеджер свяжется с вами в рабочее время.</p>
+    </form>
+
+    <div class="request-success" id="requestSuccess" hidden>
+      <div class="request-success__icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+      </div>
+      <h3>Заявка отправлена!</h3>
+      <p>Спасибо! Менеджер «Омсктур» свяжется с вами в ближайшее время, подберёт тур и расскажет про кэшбэк 10%.</p>
+      <button class="btn btn--primary request-success__close" type="button" data-close-request>Хорошо</button>
+    </div>
+  </div>
+</dialog>
+
 <div class="sticky" id="sticky">
   <div class="sticky__in">
     <div class="sticky__text">
       <b>Кэшбэк 10% на следующий отдых</b>
       <span>Сертификатом от «Омсктур» после поездки</span>
     </div>
+    <button class="btn btn--light" type="button" data-open-request data-track="sticky_request">Оставить заявку</button>
     <a class="btn btn--yellow" href="<?= e($channelUrl) ?>" <?= $maxAttrs ?> data-track="sticky_max">Перейти в MAX <?= icon('arrow-right') ?></a>
   </div>
 </div>
@@ -1823,5 +1905,6 @@ input[type="range"]::-moz-range-thumb{
   }
 })();
 </script>
+<script src="assets/request-form.js" defer></script>
 </body>
 </html>

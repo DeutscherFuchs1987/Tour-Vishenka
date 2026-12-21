@@ -1,0 +1,100 @@
+/* Заявка на подбор тура */
+body.modal-open{overflow:hidden}
+
+.hero__request-link{
+  display:inline-flex;align-items:center;gap:6px;
+  margin-top:16px;padding:0;border:0;background:none;
+  color:var(--cherry-dark);font:inherit;font-size:16px;font-weight:600;line-height:1.4;
+  text-align:left;text-decoration:underline;text-underline-offset:4px;cursor:pointer;
+  transition:color .2s;
+}
+.hero__request-link:hover{color:var(--plum)}
+
+.request-modal{
+  position:fixed;inset:0;z-index:300;margin:auto;
+  width:min(760px,calc(100% - 28px));max-height:calc(100vh - 24px);
+  padding:0;border:0;border-radius:28px;
+  background:#fff;color:var(--plum);
+  box-shadow:0 30px 90px rgba(37,29,53,.42);
+  overflow:auto;overscroll-behavior:contain;
+}
+.request-modal::backdrop{background:rgba(37,29,53,.64);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}
+.request-modal__inner{position:relative;padding:34px 36px 32px}
+.request-modal__close{
+  position:absolute;top:18px;right:18px;z-index:2;
+  display:grid;place-items:center;width:44px;height:44px;padding:0;
+  border:0;border-radius:50%;background:var(--cream);color:var(--plum);
+  font-size:28px;font-weight:400;line-height:1;cursor:pointer;
+  transition:background .2s,color .2s,transform .2s;
+}
+.request-modal__close:hover{background:var(--cherry);color:#fff;transform:rotate(90deg)}
+.request-modal__head{padding-right:46px;margin-bottom:24px}
+.request-modal__kicker{
+  display:inline-block;margin-bottom:8px;
+  color:var(--cherry-dark);font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;
+}
+.request-modal h2{margin:0 0 10px;font-size:clamp(30px,4vw,40px);line-height:1.1;letter-spacing:-.03em}
+.request-modal__head p{max-width:580px;margin:0;color:var(--plum-soft);font-size:17px;line-height:1.55}
+
+.request-form__grid{display:grid;grid-template-columns:1fr 1fr;gap:15px 18px}
+.request-field{display:flex;flex-direction:column;gap:7px;min-width:0}
+.request-field--full{grid-column:1/-1}
+.request-field>span{color:var(--plum);font-size:14px;font-weight:600;line-height:1.3}
+.request-field>span i{color:var(--cherry);font-style:normal}
+.request-field input:not([type="checkbox"]),
+.request-field select,
+.request-field textarea{
+  width:100%;min-height:52px;padding:13px 15px;
+  border:1.5px solid rgba(37,29,53,.18);border-radius:14px;
+  background-color:#fff;color:var(--plum);
+  font:inherit;font-size:17px;line-height:1.35;
+  transition:border-color .2s,box-shadow .2s,background .2s;
+  -webkit-appearance:none;appearance:none;
+}
+.request-field select{
+  padding-right:42px;cursor:pointer;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='8' viewBox='0 0 14 8' fill='none'%3E%3Cpath d='M1 1l6 6 6-6' stroke='%23251D35' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 16px center;background-size:12px;
+}
+.request-field textarea{min-height:106px;resize:vertical}
+.request-field input::placeholder,
+.request-field textarea::placeholder{color:var(--muted);opacity:.8}
+.request-field input:focus,
+.request-field select:focus,
+.request-field textarea:focus{outline:0;border-color:var(--cherry);box-shadow:0 0 0 4px rgba(229,45,79,.12)}
+.request-field.has-error input,
+.request-field.has-error select,
+.request-field.has-error textarea{border-color:var(--cherry);background:#fff8f8}
+.request-field__error{display:block;min-height:0;color:var(--cherry-dark);font-size:13px;font-weight:500;line-height:1.35}
+.request-field__error:empty{display:none}
+
+.request-agreement{display:flex;align-items:flex-start;gap:10px;margin-top:16px;color:var(--plum-soft);font-size:14px;line-height:1.45;cursor:pointer}
+.request-agreement input{flex:0 0 auto;width:20px;height:20px;margin-top:1px;accent-color:var(--cherry);cursor:pointer}
+.request-agreement a{color:var(--cherry-dark);text-decoration:underline;text-underline-offset:2px}
+.request-agreement a:hover{color:var(--plum)}
+.request-form__alert{margin-top:14px;padding:12px 14px;border-radius:12px;background:#fde8ec;color:var(--cherry-dark);font-size:14px;font-weight:500;line-height:1.45}
+.request-form__submit{width:100%;margin-top:18px}
+.request-form__note{margin:12px 0 0;text-align:center;color:var(--muted);font-size:12.5px;line-height:1.45}
+
+.request-success{padding:18px 0 8px;text-align:center}
+.request-success__icon{display:grid;place-items:center;width:78px;height:78px;margin:0 auto 20px;border-radius:50%;background:var(--mint-soft);color:var(--mint-dark)}
+.request-success__icon svg{width:38px;height:38px}
+.request-success h3{margin:0 0 12px;font-size:32px;line-height:1.1}
+.request-success p{max-width:480px;margin:0 auto 24px;color:var(--plum-soft);font-size:18px;line-height:1.55}
+.request-success .btn{min-width:200px}
+
+.request-modal [hidden]{display:none!important}
+
+@media(max-width:720px){
+  .request-modal{width:calc(100% - 20px);max-height:calc(100vh - 16px);border-radius:24px}
+  .request-modal__inner{padding:28px 20px 24px}
+  .request-modal__close{top:14px;right:14px;width:40px;height:40px;font-size:26px}
+  .request-modal__head{padding-right:38px;margin-bottom:20px}
+  .request-modal__head p{font-size:16px}
+  .request-form__grid{grid-template-columns:1fr;gap:13px}
+  .request-field--full{grid-column:auto}
+  .request-field input:not([type="checkbox"]),.request-field select,.request-field textarea{font-size:16px}
+  .request-success h3{font-size:28px}
+  .request-success p{font-size:16.5px}
+  .hero__request-link{font-size:15px}
+}
