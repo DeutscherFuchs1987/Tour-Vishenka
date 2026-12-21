@@ -31,6 +31,37 @@ $tour = [
     'alt'        => 'Египет — пирамиды и верблюд',
 ];
 
+$team = [
+    [
+        'name'       => 'Юлия Лахно',
+        'role'       => 'Турменеджер',
+        'experience' => 'Опыт 10 лет',
+        'image'      => 'assets/team-julia.webp',
+        'alt'        => 'Юлия Лахно — турменеджер Омсктур',
+    ],
+    [
+        'name'       => 'Наталья Мандрыгина',
+        'role'       => 'Турменеджер',
+        'experience' => 'Опыт 7 лет',
+        'image'      => 'assets/team-natalia.webp',
+        'alt'        => 'Наталья Мандрыгина — турменеджер Омсктур',
+    ],
+    [
+        'name'       => 'Дарья Закревская',
+        'role'       => 'Старший турменеджер',
+        'experience' => 'Опыт 16 лет',
+        'image'      => 'assets/team-daria.webp',
+        'alt'        => 'Дарья Закревская — старший турменеджер Омсктур',
+    ],
+    [
+        'name'       => 'Анастасия Жвавий',
+        'role'       => 'Турменеджер',
+        'experience' => 'Опыт 9 лет',
+        'image'      => 'assets/team-anastasia.webp',
+        'alt'        => 'Анастасия Жвавий — турменеджер Омсктур',
+    ],
+];
+
 $pageUrl     = $baseUrl . $tour['key'] . '.php';
 $pageKey     = 'turvishenka_' . $tour['key'];
 $formPage    = 'ТурВишенка — ' . $tour['country'];
@@ -125,6 +156,10 @@ $pageTitle     = 'Тур в ' . $tour['country_to'] . ' с кэшбэком ' . 
 $pageDescription = $tour['month'] . ': ' . $nightsLabel . ' — ' . $tour['place'] . ', '
     . $tour['operator'] . ', вылет из Омска. Покупайте тур и возвращайте '
     . $cashbackPercent . '% стоимости сертификатом на следующий отдых.';
+
+$tourTs      = $dt ? $dt->getTimestamp() : time();
+$today       = new DateTime('today');
+$daysToTour  = $tourTs > time() ? max(0, (int)$today->diff($dt)->format('%a')) : 0;
 
 $utm = [];
 foreach (['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'gclid', 'yclid', 'vk_click_id', 'tg_click_id'] as $key) {
@@ -384,6 +419,21 @@ h3{font-size:24px}
 .hero__sticker b{font-size:32px;font-weight:700;line-height:1;letter-spacing:-.04em}
 .hero__sticker span{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-top:3px}
 
+.hero__countdown{
+  position:absolute;left:14px;right:14px;bottom:14px;z-index:2;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:12px 16px;border-radius:20px;
+  background:rgba(255,255,255,.96);color:var(--plum);
+  box-shadow:0 14px 30px rgba(37,29,53,.2);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+}
+.hero__countdown-label{flex:0 0 auto;max-width:78px;font-size:13.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;line-height:1.3;color:var(--cherry-dark)}
+.hero__countdown-cells{display:flex;gap:12px;margin-left:auto}
+.hero__countdown-cell{position:relative;min-width:42px;text-align:center}
+.hero__countdown-cell + .hero__countdown-cell{padding-left:12px;border-left:1px solid rgba(37,29,53,.12)}
+.hero__countdown-cell b{display:block;font-size:28px;font-weight:700;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--cherry)}
+.hero__countdown-cell span{display:block;margin-top:3px;font-size:11px;font-weight:500;line-height:1.2;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+
 /* ---------- Шаги ---------- */
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
 .step{
@@ -405,8 +455,30 @@ h3{font-size:24px}
 .step h3{position:relative;z-index:1;margin-bottom:10px;font-size:26px}
 .step p{position:relative;z-index:1;font-size:17.5px;line-height:1.55;color:var(--plum-soft)}
 
+
+/* ---------- Команда ---------- */
+.section--team{background:var(--cream);padding:58px 0 18px}
+.team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.team-card{
+  --accent:var(--cherry);
+  overflow:hidden;background:#fff;border:1px solid rgba(37,29,53,.07);border-radius:22px;
+  box-shadow:0 12px 30px rgba(37,29,53,.06);
+  transition:transform .25s,box-shadow .25s;
+}
+.team-card:nth-child(2){--accent:var(--mint)}
+.team-card:nth-child(3){--accent:var(--yellow)}
+.team-card:nth-child(4){--accent:#8A74D8}
+.team-card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.team-card__photo{aspect-ratio:4/5;overflow:hidden;background:var(--cream)}
+.team-card__photo img{width:100%;height:100%;object-fit:cover;object-position:center 20%;transition:transform .6s}
+.team-card:hover .team-card__photo img{transform:scale(1.04)}
+.team-card__body{padding:18px 18px 20px;border-top:3px solid var(--accent)}
+.team-card h3{margin-bottom:5px;font-size:21px;line-height:1.2}
+.team-card__role{display:block;margin-bottom:10px;font-size:15.5px;line-height:1.35;color:var(--muted)}
+.team-card__exp{display:inline-flex;padding:5px 11px;border-radius:99px;background:var(--cream);font-size:13.5px;font-weight:600;color:var(--plum-soft)}
+
 /* ---------- Финал и калькулятор ---------- */
-.final-wrap{padding:58px 0 78px;background:var(--cream);scroll-margin-top:90px}
+.final-wrap{padding:38px 0 78px;background:var(--cream);scroll-margin-top:90px}
 .final{
   position:relative;overflow:hidden;
   padding:52px 52px 94px;border-radius:34px;
@@ -585,6 +657,7 @@ input[type="range"]::-moz-range-thumb{
   .hero__content{max-width:720px}
   .hero__media{max-width:640px;margin:0 auto}
   .steps{grid-template-columns:1fr}
+  .team-grid{grid-template-columns:repeat(2,1fr)}
   .final{padding:42px 36px 88px}
   .final__grid{grid-template-columns:1fr;gap:30px}
   .calc{max-width:none}
@@ -615,12 +688,25 @@ input[type="range"]::-moz-range-thumb{
   .hero__sticker{width:82px;height:82px;top:14px;right:14px}
   .hero__sticker b{font-size:27px}
   .hero__sticker span{font-size:9px}
+  .hero__countdown{left:10px;right:10px;bottom:10px;padding:10px 12px;border-radius:16px;gap:6px}
+  .hero__countdown-label{font-size:11.5px;letter-spacing:.04em;max-width:58px}
+  .hero__countdown-cells{gap:6px}
+  .hero__countdown-cell{min-width:34px}
+  .hero__countdown-cell + .hero__countdown-cell{padding-left:6px}
+  .hero__countdown-cell b{font-size:22px}
+  .hero__countdown-cell span{font-size:9px;letter-spacing:.03em}
   .section__head{margin-bottom:28px}
   .section__head p{font-size:17px}
   .step{padding:24px 22px}
   .step h3{font-size:24px}
   .step p{font-size:16.5px}
-  .final-wrap{padding:38px 0 56px}
+  .section--team{padding:44px 0 8px}
+  .team-grid{gap:12px}
+  .team-card__body{padding:13px 12px 14px}
+  .team-card h3{font-size:18px}
+  .team-card__role{font-size:13.5px;margin-bottom:8px}
+  .team-card__exp{font-size:12px;padding:4px 9px}
+  .final-wrap{padding:30px 0 56px}
   .final{padding:34px 22px 78px;border-radius:26px}
   .final h2{font-size:clamp(32px,8.6vw,40px)}
   .final__content p{font-size:16.5px}
@@ -736,6 +822,15 @@ input[type="range"]::-moz-range-thumb{
             fetchpriority="high"
           >
           <span class="hero__sticker"><b><?= (int)$cashbackPercent ?>%</b><span>кэшбэк</span></span>
+          <div class="hero__countdown" aria-label="Обратный отсчёт до вылета" aria-live="off">
+            <span class="hero__countdown-label">До вылета</span>
+            <div class="hero__countdown-cells">
+              <div class="hero__countdown-cell"><b id="cd-d"><?= str_pad((string)$daysToTour, 2, '0', STR_PAD_LEFT) ?></b><span>дней</span></div>
+              <div class="hero__countdown-cell"><b id="cd-h">00</b><span>часов</span></div>
+              <div class="hero__countdown-cell"><b id="cd-m">00</b><span>минут</span></div>
+              <div class="hero__countdown-cell"><b id="cd-s">00</b><span>секунд</span></div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -774,6 +869,30 @@ input[type="range"]::-moz-range-thumb{
   </section>
 
   <?= wave_sep('var(--mint-soft)', 'var(--cream)') ?>
+
+  <section class="section section--team" id="team">
+    <div class="wrap">
+      <div class="section__head reveal">
+        <h2>Команда «Омсктур»</h2>
+        <p>Более 10 турменеджеров с опытом от 7 до 16 лет. Помогут выбрать тур, оформить документы и получить сертификат.</p>
+      </div>
+
+      <div class="team-grid">
+        <?php foreach ($team as $index => $person): ?>
+        <article class="team-card reveal" style="--d:<?= ($index % 4) * 0.06 ?>s">
+          <div class="team-card__photo">
+            <img src="<?= e($person['image']) ?>" alt="<?= e($person['alt']) ?>" loading="lazy" width="620" height="720">
+          </div>
+          <div class="team-card__body">
+            <h3><?= e($person['name']) ?></h3>
+            <span class="team-card__role"><?= e($person['role']) ?></span>
+            <span class="team-card__exp"><?= e($person['experience']) ?></span>
+          </div>
+        </article>
+        <?php endforeach; ?>
+      </div>
+    </div>
+  </section>
 
   <section class="final-wrap" id="cashback">
     <div class="wrap">
@@ -833,6 +952,7 @@ input[type="range"]::-moz-range-thumb{
         <h4>Разделы</h4>
         <nav class="footer__nav" aria-label="Навигация в футере">
           <a href="#how">Как получить кэшбэк</a>
+          <a href="#team">Команда</a>
           <a href="#cashback">Посчитать кэшбэк</a>
           <a href="./">Все туры ТурВишенки</a>
           <a href="<?= e($calendarUrl) ?>" <?= $maxAttrs ?> data-track="footer_calendar">Календарь вылетов</a>
@@ -951,6 +1071,7 @@ input[type="range"]::-moz-range-thumb{
   var UTM          = <?= json_encode((object)$utm, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_INVALID_UTF8_SUBSTITUTE) ?>;
   var MI           = <?= (int)$metrikaId ?>;
   var LANDING      = <?= json_encode($tour['key']) ?>;
+  var TOUR_TS      = <?= (int)$tourTs ?>;
   var FORM_PAGE    = <?= json_encode($formPage, JSON_UNESCAPED_UNICODE) ?>;
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -990,6 +1111,30 @@ input[type="range"]::-moz-range-thumb{
       a.setAttribute('href', withUtm(href));
     }
   });
+
+
+  /* ---------- Таймер до вылета ---------- */
+  var cd = {
+    d: document.getElementById('cd-d'),
+    h: document.getElementById('cd-h'),
+    m: document.getElementById('cd-m'),
+    s: document.getElementById('cd-s')
+  };
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function renderCountdown() {
+    if (!cd.d) return;
+    var diff = TOUR_TS - Math.floor(Date.now() / 1000);
+    if (diff <= 0) {
+      cd.d.textContent = cd.h.textContent = cd.m.textContent = cd.s.textContent = '00';
+      return;
+    }
+    cd.d.textContent = pad2(Math.floor(diff / 86400));
+    cd.h.textContent = pad2(Math.floor((diff % 86400) / 3600));
+    cd.m.textContent = pad2(Math.floor((diff % 3600) / 60));
+    cd.s.textContent = pad2(diff % 60);
+  }
+  renderCountdown();
+  window.setInterval(renderCountdown, 1000);
 
   /* ---------- Калькулятор кэшбэка ---------- */
   var range = document.getElementById('calcRange');
