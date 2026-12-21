@@ -1160,7 +1160,7 @@ input[type="range"]::-moz-range-thumb{
   .final h2{font-size:34px}
 }
 </style>
-<link rel="stylesheet" href="assets/request-form.css?v=2">
+<link rel="stylesheet" href="assets/request-form.css?v=3">
 </head>
 <body>
 <a class="skip-link" href="#main">Перейти к содержанию</a>
@@ -1227,7 +1227,7 @@ input[type="range"]::-moz-range-thumb{
           </a>
         </div>
 
-        <button class="hero__request-link" type="button" data-open-request data-track="hero_request">Не получается перейти в MAX? Оставьте заявку</button>
+        <button class="hero__request-link" type="button" data-open-request data-track="hero_request">Не получается перейти в MAX? Оставьте заявку <?= icon('arrow-right') ?></button>
 
         <div class="benefit">
           <div class="benefit__label"><?= icon('sparkles') ?> Пример выгоды</div>

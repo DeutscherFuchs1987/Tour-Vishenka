@@ -16,9 +16,9 @@ body.modal-open{overflow:hidden}
   -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z'/%3E%3C/svg%3E") center/contain no-repeat;
   mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z'/%3E%3C/svg%3E") center/contain no-repeat;
 }
-.hero__request-link::after{content:"→";font-size:22px;line-height:1;transition:transform .2s}
+.hero__request-link svg{width:21px;height:21px;flex:0 0 auto;transition:transform .2s}
 .hero__request-link:hover{background:#FFD37A;transform:translateY(-2px);box-shadow:0 14px 32px rgba(255,200,87,.5),inset 0 -2px 0 rgba(37,29,53,.08)}
-.hero__request-link:hover::after{transform:translateX(4px)}
+.hero__request-link:hover svg{transform:translateX(4px)}
 .hero__request-link:focus-visible{outline:3px solid var(--cherry);outline-offset:3px}
 
 .request-modal{
