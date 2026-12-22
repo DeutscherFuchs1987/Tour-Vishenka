@@ -633,6 +633,57 @@ input[type="range"]::-moz-range-thumb{
   .sea-person__exp{font-size:12px;padding:4px 9px}
 }
 
+
+/* ---------- Примеры туров ---------- */
+.examples{position:relative;background:var(--cream);padding:10px 0 66px;scroll-margin-top:90px}
+.examples__head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:32px}
+.examples__head>div{max-width:780px}
+.examples__kicker{display:block;margin-bottom:10px;font-size:13.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--cherry-dark)}
+.examples__head h2{font-size:clamp(34px,4.2vw,50px);margin-bottom:0}
+.examples__head p{max-width:320px;margin:0;font-size:18px;line-height:1.55;color:var(--plum-soft)}
+.examples__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.example-card{display:flex;flex-direction:column;overflow:hidden;background:#fff;border:1px solid rgba(37,29,53,.08);border-radius:26px;box-shadow:0 16px 38px rgba(37,29,53,.08);transition:transform .25s,box-shadow .25s,border-color .25s}
+.example-card:hover{transform:translateY(-5px);box-shadow:0 26px 54px rgba(37,29,53,.14);border-color:rgba(37,29,53,.02)}
+.example-card__media{position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--cream)}
+.example-card__media img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.example-card:hover .example-card__media img{transform:scale(1.04)}
+.example-card__badge{position:absolute;top:14px;left:14px;padding:6px 11px;border-radius:999px;background:var(--cherry);color:#fff;font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;line-height:1;box-shadow:0 6px 14px rgba(0,0,0,.2)}
+.example-card__body{display:flex;flex-direction:column;flex:1;padding:20px 22px 22px}
+.example-card__top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.example-card__stars{display:inline-flex;color:#F2B544;font-size:16px;letter-spacing:1px;line-height:1}
+.example-card__rating{display:inline-flex;align-items:center;padding:4px 8px;border-radius:8px;background:var(--mint-dark);color:#fff;font-size:12.5px;font-weight:700;line-height:1}
+.example-card h3{font-size:23px;line-height:1.18;letter-spacing:-.02em;margin-bottom:7px}
+.example-card__location{display:flex;align-items:center;gap:6px;margin-bottom:12px;font-size:15px;line-height:1.4;color:var(--muted)}
+.example-card__location svg{width:16px;height:16px;color:var(--cherry);flex:0 0 auto}
+.example-card__text{font-size:15.5px;line-height:1.55;color:var(--plum-soft);margin-bottom:18px}
+.example-card__foot{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:auto;padding-top:16px;border-top:1px solid var(--line)}
+.example-card__price-label{display:block;margin-bottom:3px;font-size:11.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;line-height:1.3;color:var(--muted)}
+.example-card__price{display:block;font-size:25px;font-weight:700;line-height:1;letter-spacing:-.03em;color:var(--plum);white-space:nowrap}
+.example-card__link{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:42px;padding:9px 14px;border-radius:999px;background:var(--cherry);color:#fff;font-size:14px;font-weight:600;line-height:1.1;white-space:nowrap;box-shadow:0 8px 18px rgba(229,45,79,.22);transition:background .2s,transform .2s,box-shadow .2s}
+.example-card__link:hover{background:var(--cherry-dark);transform:translateY(-2px);box-shadow:0 12px 24px rgba(229,45,79,.28)}
+.example-card__link svg{width:15px;height:15px;transition:transform .2s}
+.example-card__link:hover svg{transform:translateX(3px)}
+.examples__note{margin-top:18px;font-size:14px;line-height:1.45;color:var(--muted);text-align:center}
+@media(max-width:980px){
+  .examples__head{flex-direction:column;align-items:flex-start;gap:12px}
+  .examples__head p{max-width:560px}
+  .examples__grid{grid-template-columns:1fr;gap:18px;max-width:620px;margin:0 auto}
+}
+@media(max-width:720px){
+  .examples{padding:6px 0 52px}
+  .examples__head{margin-bottom:26px}
+  .examples__head p{font-size:17px}
+  .examples__grid{gap:16px}
+  .example-card__body{padding:18px 18px 20px}
+  .example-card h3{font-size:21px}
+  .example-card__text{font-size:15px}
+  .example-card__price{font-size:23px}
+  .example-card__link{padding:9px 13px}
+}
+@media(max-width:380px){
+  .example-card__foot{flex-direction:column;align-items:stretch}
+  .example-card__link{width:100%}
+}
 </style>
 <noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
 <!-- DEMO-CSS-START -->
@@ -787,6 +838,89 @@ body{padding-top:var(--demo-h)!important}
     </div>
   </section>
 
+  <section class="examples" id="examples">
+    <div class="wrap">
+      <div class="examples__head reveal">
+        <div>
+          <span class="examples__kicker">Примеры туров</span>
+          <h2>Отели 5* на Красном море</h2>
+        </div>
+        <p>Варианты из этого тура — с ценами и подробностями на Tourvisor.</p>
+      </div>
+
+      <div class="examples__grid">
+                <article class="example-card reveal" style="--d:0s">
+          <div class="example-card__media">
+            <img src="assets/egypt-hotel-xperience.webp" alt="Xperience Kiroseiz Premier 5* — бассейн и пальмы" loading="lazy" width="240" height="165">
+            <span class="example-card__badge">Аквапарк</span>          </div>
+          <div class="example-card__body">
+            <div class="example-card__top">
+              <span class="example-card__stars" aria-label="5 звёзд">★★★★★</span>
+              <span class="example-card__rating">4.4</span>
+            </div>
+            <h3>Xperience Kiroseiz Premier 5*</h3>
+            <span class="example-card__location"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>Наама Бей, Шарм-эль-Шейх</span>
+            <p class="example-card__text">147 000 м², реновация в 2025, комплекс 3–4-этажных корпусов, 2 частных пляжа — коралловый и песчаный, открытый бассейн с подогревом, аквапарк (с подогревом), 12 горок для взрослых и 10 для детей.</p>
+            <div class="example-card__foot">
+              <div>
+                <span class="example-card__price-label">Стоимость тура</span>
+                <b class="example-card__price">201 317 ₽</b>
+              </div>
+              <a class="example-card__link" href="https://tourvisor.ru/search.php?ts_dosearch=1&amp;s_form_mode=0&amp;s_nights_from=10&amp;s_nights_to=10&amp;s_directflight=0&amp;s_regular=1&amp;x_hotel_codes=39260&amp;s_j_date_from=21.03.2027&amp;s_j_date_to=21.03.2027&amp;s_adults=2&amp;s_flyfrom=21&amp;s_country=1&amp;s_region_to=6&amp;s_currency=0" target="_blank" rel="noopener" data-track="example_xperience" aria-label="Смотреть отель Xperience Kiroseiz Premier 5* на Tourvisor">
+                На Tourvisor <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>              </a>
+            </div>
+          </div>
+        </article>
+                <article class="example-card reveal" style="--d:0.06s">
+          <div class="example-card__media">
+            <img src="assets/egypt-hotel-regency.webp" alt="Regency Plaza Aqua Park &amp; Spa 5* — вход и пальмы" loading="lazy" width="240" height="165">
+            <span class="example-card__badge">Аквапарк</span>          </div>
+          <div class="example-card__body">
+            <div class="example-card__top">
+              <span class="example-card__stars" aria-label="5 звёзд">★★★★★</span>
+              <span class="example-card__rating">4.2</span>
+            </div>
+            <h3>Regency Plaza Aqua Park &amp; Spa 5*</h3>
+            <span class="example-card__location"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>Набк Бей, Шарм-эль-Шейх, 100 м до моря</span>
+            <p class="example-card__text">167 000 м², комплекс 3-этажных корпусов, большая территория, песчаный пляж, понтон длиной 250 м, 7 открытых бассейнов (2 с подогревом), аквапарк с подогревом (5 водных горок для взрослых и 6 для детей).</p>
+            <div class="example-card__foot">
+              <div>
+                <span class="example-card__price-label">Стоимость тура</span>
+                <b class="example-card__price">202 771 ₽</b>
+              </div>
+              <a class="example-card__link" href="https://tourvisor.ru/search.php?ts_dosearch=1&amp;s_form_mode=0&amp;s_nights_from=10&amp;s_nights_to=10&amp;s_directflight=0&amp;s_regular=1&amp;x_hotel_codes=377&amp;s_j_date_from=21.03.2027&amp;s_j_date_to=21.03.2027&amp;s_adults=2&amp;s_flyfrom=21&amp;s_country=1&amp;s_region_to=6&amp;s_currency=0" target="_blank" rel="noopener" data-track="example_regency" aria-label="Смотреть отель Regency Plaza Aqua Park &amp; Spa 5* на Tourvisor">
+                На Tourvisor <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>              </a>
+            </div>
+          </div>
+        </article>
+                <article class="example-card reveal" style="--d:0.12s">
+          <div class="example-card__media">
+            <img src="assets/egypt-hotel-ilmercato.webp" alt="Il Mercato Splash Aqua Park 5* — фасад отеля" loading="lazy" width="240" height="165">
+            <span class="example-card__badge">Аквапарк</span>          </div>
+          <div class="example-card__body">
+            <div class="example-card__top">
+              <span class="example-card__stars" aria-label="5 звёзд">★★★★★</span>
+              <span class="example-card__rating">4.4</span>
+            </div>
+            <h3>Il Mercato Splash Aqua Park 5*</h3>
+            <span class="example-card__location"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>Шарм-эль-Шейх</span>
+            <p class="example-card__text">40 000 м², реновация в 2025, 6 корпусов, трансфер на 2 пляжа, 4 открытых бассейна (2 с подогревом), аквапарк (5 горок для взрослых и 5 для детей).</p>
+            <div class="example-card__foot">
+              <div>
+                <span class="example-card__price-label">Стоимость тура</span>
+                <b class="example-card__price">211 410 ₽</b>
+              </div>
+              <a class="example-card__link" href="https://tourvisor.ru/search.php?ts_dosearch=1&amp;s_form_mode=0&amp;s_nights_from=10&amp;s_nights_to=10&amp;s_directflight=0&amp;s_regular=1&amp;x_hotel_codes=2904&amp;s_j_date_from=21.03.2027&amp;s_j_date_to=21.03.2027&amp;s_adults=2&amp;s_flyfrom=21&amp;s_country=1&amp;s_currency=0" target="_blank" rel="noopener" data-track="example_ilmercato" aria-label="Смотреть отель Il Mercato Splash Aqua Park 5* на Tourvisor">
+                На Tourvisor <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>              </a>
+            </div>
+          </div>
+        </article>
+              </div>
+
+      <p class="examples__note reveal">Стоимость — по данным Tourvisor на момент подбора.</p>
+    </div>
+  </section>
+
   <div class="wave-sep" style="--from:var(--cream);--to:var(--mint-soft)" aria-hidden="true"><svg viewBox="0 0 1440 120" preserveAspectRatio="none"><path d="M0,38 C210,0 390,74 610,46 C830,18 1020,74 1200,36 C1300,18 1380,26 1440,16 L1440,120 L0,120 Z" fill="#251D35"/><path d="M0,64 C210,26 390,100 610,72 C830,44 1020,100 1200,62 C1300,44 1380,52 1440,42 L1440,120 L0,120 Z" fill="#69BBA5"/><path d="M0,90 C210,52 390,126 610,98 C830,70 1020,126 1200,88 C1300,70 1380,78 1440,68 L1440,120 L0,120 Z" fill="#E52D4F"/><path d="M0,110 C210,88 390,124 610,112 C830,100 1020,122 1200,108 C1300,102 1380,104 1440,100 L1440,120 L0,120 Z" fill="var(--to)"/></svg></div>
   <section class="sea-steps" id="how">
     <div class="wrap">
@@ -928,6 +1062,7 @@ body{padding-top:var(--demo-h)!important}
       <div>
         <h4>Разделы</h4>
         <nav class="footer__nav" aria-label="Навигация в футере">
+          <a href="#examples">Примеры туров</a>
           <a href="#how">Как получить кэшбэк</a>
           <a href="#team">Команда</a>
           <a href="#cashback">Посчитать кэшбэк</a>
