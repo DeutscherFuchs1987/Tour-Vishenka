@@ -69,7 +69,7 @@ $examples = [
         'rating'   => '4.4',
         'location' => 'Наама Бей, Шарм-эль-Шейх',
         'text'     => '147 000 м² · реновация 2025 · 2 пляжа · аквапарк: 12 горок для взрослых и 10 для детей',
-        'price'    => 201317,
+        'price'    => 201300,
         'image'    => 'assets/egypt-hotel-xperience.webp',
         'alt'      => 'Xperience Kiroseiz Premier 5* — бассейн и пальмы',
     ],
@@ -79,7 +79,7 @@ $examples = [
         'rating'   => '4.2',
         'location' => 'Набк Бей, Шарм-эль-Шейх, 100 м до моря',
         'text'     => '167 000 м² · пляж и понтон 250 м · 7 бассейнов · аквапарк: 5 горок для взрослых и 6 для детей',
-        'price'    => 202771,
+        'price'    => 202800,
         'image'    => 'assets/egypt-hotel-regency.webp',
         'alt'      => 'Regency Plaza Aqua Park & Spa 5* — вход и пальмы',
     ],
@@ -89,7 +89,7 @@ $examples = [
         'rating'   => '4.4',
         'location' => 'Шарм-эль-Шейх',
         'text'     => '40 000 м² · реновация 2025 · трансфер на 2 пляжа · аквапарк: 5 горок для взрослых и 5 для детей',
-        'price'    => 211410,
+        'price'    => 211400,
         'image'    => 'assets/egypt-hotel-ilmercato.webp',
         'alt'      => 'Il Mercato Splash Aqua Park 5* — фасад отеля',
     ],
@@ -844,6 +844,7 @@ input[type="range"]::-moz-range-thumb{
 
 /* ---------- Примеры туров ---------- */
 .examples{position:relative;background:var(--cream);padding:10px 0 66px;scroll-margin-top:90px}
+.examples .wrap{max-width:1244px}
 .examples__head{margin-bottom:32px;text-align:center}
 .examples__head h2{font-size:clamp(36px,4.6vw,56px);margin-bottom:0}
 .examples__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
@@ -852,18 +853,18 @@ input[type="range"]::-moz-range-thumb{
 .example-card__media{position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--cream)}
 .example-card__media img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
 .example-card:hover .example-card__media img{transform:scale(1.04)}
-.example-card__body{display:flex;flex-direction:column;flex:1;padding:22px 24px 24px}
+.example-card__body{display:flex;flex-direction:column;flex:1;padding:22px 26px 24px}
 .example-card__top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
-.example-card__stars{display:inline-flex;color:#F2B544;font-size:19px;letter-spacing:1px;line-height:1}
-.example-card__rating{display:inline-flex;align-items:center;padding:5px 9px;border-radius:8px;background:var(--mint-dark);color:#fff;font-size:14px;font-weight:700;line-height:1}
-.example-card h3{font-size:26px;line-height:1.16;letter-spacing:-.025em;margin-bottom:8px}
-.example-card__location{display:flex;align-items:center;gap:7px;margin-bottom:14px;font-size:17px;font-weight:600;line-height:1.35;color:var(--plum-soft)}
-.example-card__location svg{width:19px;height:19px;color:var(--cherry);flex:0 0 auto}
-.example-card__text{font-size:17.5px;font-weight:500;line-height:1.45;color:var(--plum-soft);margin-bottom:20px}
+.example-card__stars{display:inline-flex;color:#F2B544;font-size:22px;letter-spacing:1.5px;line-height:1}
+.example-card__rating{display:inline-flex;align-items:center;padding:5px 10px;border-radius:9px;background:var(--mint-dark);color:#fff;font-size:15.5px;font-weight:700;line-height:1}
+.example-card h3{font-size:24px;line-height:1.2;letter-spacing:-.015em;margin-bottom:10px}
+.example-card__location{display:flex;align-items:center;gap:8px;margin-bottom:14px;font-size:16px;font-weight:600;line-height:1.45;color:var(--plum-soft)}
+.example-card__location svg{width:18px;height:18px;color:var(--cherry);flex:0 0 auto}
+.example-card__text{font-size:16.5px;font-weight:500;line-height:1.55;letter-spacing:.005em;color:var(--plum-soft);margin-bottom:20px}
 .example-card__foot{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-top:auto;padding-top:18px;border-top:1px solid var(--line)}
-.example-card__price-label{font-size:14px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;line-height:1.3;color:var(--plum-soft)}
+.example-card__price-label{font-size:13.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;line-height:1.3;color:var(--plum-soft)}
 .example-card__price{font-size:30px;font-weight:700;line-height:1;letter-spacing:-.035em;color:var(--plum);white-space:nowrap}
-@media(max-width:980px){
+@media(max-width:1100px){
   .examples__grid{grid-template-columns:1fr;gap:18px;max-width:620px;margin:0 auto}
 }
 @media(max-width:720px){
@@ -871,10 +872,10 @@ input[type="range"]::-moz-range-thumb{
   .examples__head{margin-bottom:26px}
   .examples__grid{gap:16px}
   .example-card__body{padding:20px 20px 22px}
-  .example-card h3{font-size:24px}
-  .example-card__location{font-size:16px}
-  .example-card__text{font-size:17px}
-  .example-card__price{font-size:29px}
+  .example-card h3{font-size:22px}
+  .example-card__location{font-size:15.5px}
+  .example-card__text{font-size:16px}
+  .example-card__price{font-size:28px}
 }
 @media(max-width:380px){
   .example-card__foot{flex-direction:column;align-items:flex-start;gap:6px}
@@ -915,7 +916,6 @@ input[type="range"]::-moz-range-thumb{
 
     <div class="wrap hero__grid">
       <div class="hero__content">
-        <span class="hero__badge"><i></i><?= e($tour['month']) ?> · Омск</span>
         <h1>
           <span class="hero__country"><?= e($tour['country']) ?></span>
           <span class="hero__cash">с кэшбэком <span class="highlight"><?= (int)$cashbackPercent ?>%</span></span>
@@ -968,6 +968,8 @@ input[type="range"]::-moz-range-thumb{
     </div>
   </section>
 
+  <?= wave_sep('var(--cream)', 'var(--cream)') ?>
+
   <section class="examples" id="examples">
     <div class="wrap">
       <div class="examples__head reveal">
@@ -1004,7 +1006,6 @@ input[type="range"]::-moz-range-thumb{
   <section class="sea-steps" id="how">
     <div class="wrap">
       <div class="sea-head reveal">
-        <span class="sea-head__kicker">Как это работает</span>
         <h2>Три шага до кэшбэка <?= (int)$cashbackPercent ?>%</h2>
         <p>Подписка в MAX, оплата тура — и сертификат на следующий отдых ваш.</p>
       </div>
@@ -1038,11 +1039,12 @@ input[type="range"]::-moz-range-thumb{
     </div>
   </section>
 
+  <?= wave_sep('var(--mint-soft)', 'var(--butter)') ?>
+
   <section class="sea-team" id="team">
     <div class="wrap">
       <div class="sea-head reveal">
         <div>
-          <span class="sea-head__kicker">Команда «Омсктур»</span>
           <h2>Люди, которые помогут с туром</h2>
         </div>
         <p>Более 10 турменеджеров с опытом от 7 до 16 лет. Помогут выбрать тур, оформить документы и получить сертификат.</p>
@@ -1062,6 +1064,8 @@ input[type="range"]::-moz-range-thumb{
       </div>
     </div>
   </section>
+
+  <?= wave_sep('var(--butter)', 'var(--cream)') ?>
 
   <section class="final-wrap" id="cashback">
     <div class="wrap">
