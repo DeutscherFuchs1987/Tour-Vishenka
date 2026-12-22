@@ -67,40 +67,31 @@ $examples = [
         'name'     => 'Xperience Kiroseiz Premier 5*',
         'stars'    => 5,
         'rating'   => '4.4',
-        'badge'    => 'Аквапарк',
         'location' => 'Наама Бей, Шарм-эль-Шейх',
-        'text'     => '147 000 м², реновация в 2025, комплекс 3–4-этажных корпусов, 2 частных пляжа — коралловый и песчаный, открытый бассейн с подогревом, аквапарк (с подогревом), 12 горок для взрослых и 10 для детей.',
+        'text'     => '147 000 м² · реновация 2025 · 2 пляжа · аквапарк: 12 горок для взрослых и 10 для детей',
         'price'    => 201317,
         'image'    => 'assets/egypt-hotel-xperience.webp',
         'alt'      => 'Xperience Kiroseiz Premier 5* — бассейн и пальмы',
-        'url'      => 'https://tourvisor.ru/search.php?ts_dosearch=1&s_form_mode=0&s_nights_from=10&s_nights_to=10&s_directflight=0&s_regular=1&x_hotel_codes=39260&s_j_date_from=21.03.2027&s_j_date_to=21.03.2027&s_adults=2&s_flyfrom=21&s_country=1&s_region_to=6&s_currency=0',
-        'track'    => 'example_xperience',
     ],
     [
         'name'     => 'Regency Plaza Aqua Park & Spa 5*',
         'stars'    => 5,
         'rating'   => '4.2',
-        'badge'    => 'Аквапарк',
         'location' => 'Набк Бей, Шарм-эль-Шейх, 100 м до моря',
-        'text'     => '167 000 м², комплекс 3-этажных корпусов, большая территория, песчаный пляж, понтон длиной 250 м, 7 открытых бассейнов (2 с подогревом), аквапарк с подогревом (5 водных горок для взрослых и 6 для детей).',
+        'text'     => '167 000 м² · пляж и понтон 250 м · 7 бассейнов · аквапарк: 5 горок для взрослых и 6 для детей',
         'price'    => 202771,
         'image'    => 'assets/egypt-hotel-regency.webp',
         'alt'      => 'Regency Plaza Aqua Park & Spa 5* — вход и пальмы',
-        'url'      => 'https://tourvisor.ru/search.php?ts_dosearch=1&s_form_mode=0&s_nights_from=10&s_nights_to=10&s_directflight=0&s_regular=1&x_hotel_codes=377&s_j_date_from=21.03.2027&s_j_date_to=21.03.2027&s_adults=2&s_flyfrom=21&s_country=1&s_region_to=6&s_currency=0',
-        'track'    => 'example_regency',
     ],
     [
         'name'     => 'Il Mercato Splash Aqua Park 5*',
         'stars'    => 5,
         'rating'   => '4.4',
-        'badge'    => 'Аквапарк',
         'location' => 'Шарм-эль-Шейх',
-        'text'     => '40 000 м², реновация в 2025, 6 корпусов, трансфер на 2 пляжа, 4 открытых бассейна (2 с подогревом), аквапарк (5 горок для взрослых и 5 для детей).',
+        'text'     => '40 000 м² · реновация 2025 · трансфер на 2 пляжа · аквапарк: 5 горок для взрослых и 5 для детей',
         'price'    => 211410,
         'image'    => 'assets/egypt-hotel-ilmercato.webp',
         'alt'      => 'Il Mercato Splash Aqua Park 5* — фасад отеля',
-        'url'      => 'https://tourvisor.ru/search.php?ts_dosearch=1&s_form_mode=0&s_nights_from=10&s_nights_to=10&s_directflight=0&s_regular=1&x_hotel_codes=2904&s_j_date_from=21.03.2027&s_j_date_to=21.03.2027&s_adults=2&s_flyfrom=21&s_country=1&s_currency=0',
-        'track'    => 'example_ilmercato',
     ],
 ];
 
@@ -853,53 +844,40 @@ input[type="range"]::-moz-range-thumb{
 
 /* ---------- Примеры туров ---------- */
 .examples{position:relative;background:var(--cream);padding:10px 0 66px;scroll-margin-top:90px}
-.examples__head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:32px}
-.examples__head>div{max-width:780px}
-.examples__kicker{display:block;margin-bottom:10px;font-size:13.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--cherry-dark)}
-.examples__head h2{font-size:clamp(34px,4.2vw,50px);margin-bottom:0}
-.examples__head p{max-width:320px;margin:0;font-size:18px;line-height:1.55;color:var(--plum-soft)}
+.examples__head{margin-bottom:32px;text-align:center}
+.examples__head h2{font-size:clamp(36px,4.6vw,56px);margin-bottom:0}
 .examples__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
 .example-card{display:flex;flex-direction:column;overflow:hidden;background:#fff;border:1px solid rgba(37,29,53,.08);border-radius:26px;box-shadow:0 16px 38px rgba(37,29,53,.08);transition:transform .25s,box-shadow .25s,border-color .25s}
 .example-card:hover{transform:translateY(-5px);box-shadow:0 26px 54px rgba(37,29,53,.14);border-color:rgba(37,29,53,.02)}
 .example-card__media{position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--cream)}
 .example-card__media img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
 .example-card:hover .example-card__media img{transform:scale(1.04)}
-.example-card__badge{position:absolute;top:14px;left:14px;padding:6px 11px;border-radius:999px;background:var(--cherry);color:#fff;font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;line-height:1;box-shadow:0 6px 14px rgba(0,0,0,.2)}
-.example-card__body{display:flex;flex-direction:column;flex:1;padding:20px 22px 22px}
+.example-card__body{display:flex;flex-direction:column;flex:1;padding:22px 24px 24px}
 .example-card__top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
-.example-card__stars{display:inline-flex;color:#F2B544;font-size:16px;letter-spacing:1px;line-height:1}
-.example-card__rating{display:inline-flex;align-items:center;padding:4px 8px;border-radius:8px;background:var(--mint-dark);color:#fff;font-size:12.5px;font-weight:700;line-height:1}
-.example-card h3{font-size:23px;line-height:1.18;letter-spacing:-.02em;margin-bottom:7px}
-.example-card__location{display:flex;align-items:center;gap:6px;margin-bottom:12px;font-size:15px;line-height:1.4;color:var(--muted)}
-.example-card__location svg{width:16px;height:16px;color:var(--cherry);flex:0 0 auto}
-.example-card__text{font-size:15.5px;line-height:1.55;color:var(--plum-soft);margin-bottom:18px}
-.example-card__foot{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:auto;padding-top:16px;border-top:1px solid var(--line)}
-.example-card__price-label{display:block;margin-bottom:3px;font-size:11.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;line-height:1.3;color:var(--muted)}
-.example-card__price{display:block;font-size:25px;font-weight:700;line-height:1;letter-spacing:-.03em;color:var(--plum);white-space:nowrap}
-.example-card__link{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:42px;padding:9px 14px;border-radius:999px;background:var(--cherry);color:#fff;font-size:14px;font-weight:600;line-height:1.1;white-space:nowrap;box-shadow:0 8px 18px rgba(229,45,79,.22);transition:background .2s,transform .2s,box-shadow .2s}
-.example-card__link:hover{background:var(--cherry-dark);transform:translateY(-2px);box-shadow:0 12px 24px rgba(229,45,79,.28)}
-.example-card__link svg{width:15px;height:15px;transition:transform .2s}
-.example-card__link:hover svg{transform:translateX(3px)}
-.examples__note{margin-top:18px;font-size:14px;line-height:1.45;color:var(--muted);text-align:center}
+.example-card__stars{display:inline-flex;color:#F2B544;font-size:19px;letter-spacing:1px;line-height:1}
+.example-card__rating{display:inline-flex;align-items:center;padding:5px 9px;border-radius:8px;background:var(--mint-dark);color:#fff;font-size:14px;font-weight:700;line-height:1}
+.example-card h3{font-size:26px;line-height:1.16;letter-spacing:-.025em;margin-bottom:8px}
+.example-card__location{display:flex;align-items:center;gap:7px;margin-bottom:14px;font-size:17px;font-weight:600;line-height:1.35;color:var(--plum-soft)}
+.example-card__location svg{width:19px;height:19px;color:var(--cherry);flex:0 0 auto}
+.example-card__text{font-size:17.5px;font-weight:500;line-height:1.45;color:var(--plum-soft);margin-bottom:20px}
+.example-card__foot{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-top:auto;padding-top:18px;border-top:1px solid var(--line)}
+.example-card__price-label{font-size:14px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;line-height:1.3;color:var(--plum-soft)}
+.example-card__price{font-size:30px;font-weight:700;line-height:1;letter-spacing:-.035em;color:var(--plum);white-space:nowrap}
 @media(max-width:980px){
-  .examples__head{flex-direction:column;align-items:flex-start;gap:12px}
-  .examples__head p{max-width:560px}
   .examples__grid{grid-template-columns:1fr;gap:18px;max-width:620px;margin:0 auto}
 }
 @media(max-width:720px){
   .examples{padding:6px 0 52px}
   .examples__head{margin-bottom:26px}
-  .examples__head p{font-size:17px}
   .examples__grid{gap:16px}
-  .example-card__body{padding:18px 18px 20px}
-  .example-card h3{font-size:21px}
-  .example-card__text{font-size:15px}
-  .example-card__price{font-size:23px}
-  .example-card__link{padding:9px 13px}
+  .example-card__body{padding:20px 20px 22px}
+  .example-card h3{font-size:24px}
+  .example-card__location{font-size:16px}
+  .example-card__text{font-size:17px}
+  .example-card__price{font-size:29px}
 }
 @media(max-width:380px){
-  .example-card__foot{flex-direction:column;align-items:stretch}
-  .example-card__link{width:100%}
+  .example-card__foot{flex-direction:column;align-items:flex-start;gap:6px}
 }
 </style>
 <noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
@@ -993,19 +971,14 @@ input[type="range"]::-moz-range-thumb{
   <section class="examples" id="examples">
     <div class="wrap">
       <div class="examples__head reveal">
-        <div>
-          <span class="examples__kicker">Примеры туров</span>
-          <h2>Отели 5* на Красном море</h2>
-        </div>
-        <p>Варианты из этого тура — с ценами и подробностями на Tourvisor.</p>
+        <h2>Примеры туров с кэшбэком</h2>
       </div>
 
       <div class="examples__grid">
         <?php foreach ($examples as $index => $example): ?>
         <article class="example-card reveal" style="--d:<?= $index * 0.06 ?>s">
           <div class="example-card__media">
-            <img src="<?= e($example['image']) ?>" alt="<?= e($example['alt']) ?>" loading="lazy" width="240" height="165">
-            <?php if (!empty($example['badge'])): ?><span class="example-card__badge"><?= e($example['badge']) ?></span><?php endif; ?>
+            <img src="<?= e($example['image']) ?>" alt="<?= e($example['alt']) ?>" loading="lazy" width="720" height="450">
           </div>
           <div class="example-card__body">
             <div class="example-card__top">
@@ -1016,20 +989,13 @@ input[type="range"]::-moz-range-thumb{
             <span class="example-card__location"><?= icon('map-pin') ?><?= e($example['location']) ?></span>
             <p class="example-card__text"><?= e($example['text']) ?></p>
             <div class="example-card__foot">
-              <div>
-                <span class="example-card__price-label">Стоимость тура</span>
-                <b class="example-card__price"><?= money((int)$example['price']) ?> ₽</b>
-              </div>
-              <a class="example-card__link" href="<?= e($example['url']) ?>" target="_blank" rel="noopener" data-track="<?= e($example['track']) ?>" aria-label="Смотреть отель <?= e($example['name']) ?> на Tourvisor">
-                На Tourvisor <?= icon('arrow-right') ?>
-              </a>
+              <span class="example-card__price-label">Стоимость тура</span>
+              <b class="example-card__price"><?= money((int)$example['price']) ?> ₽</b>
             </div>
           </div>
         </article>
         <?php endforeach; ?>
       </div>
-
-      <p class="examples__note reveal">Стоимость — по данным Tourvisor на момент подбора.</p>
     </div>
   </section>
 
