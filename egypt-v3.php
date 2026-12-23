@@ -863,8 +863,7 @@ input[type="range"]::-moz-range-thumb{
 .example-card__text{font-size:16.5px;font-weight:500;line-height:1.55;letter-spacing:.005em;color:var(--plum-soft);margin-bottom:20px}
 .example-card__foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;padding-top:18px;border-top:1px solid var(--line)}
 .example-card__caption{display:flex;flex-direction:column;gap:4px}
-.example-card__price-label{font-size:13.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;line-height:1.3;color:var(--plum-soft)}
-.example-card__price-note{font-size:15.5px;font-weight:700;letter-spacing:.03em;line-height:1.25;text-transform:uppercase;color:var(--plum)}
+.example-card__price-label,.example-card__price-note{font-size:15.5px;font-weight:700;letter-spacing:.03em;line-height:1.25;text-transform:uppercase;color:var(--plum)}
 .example-card__price{font-size:30px;font-weight:700;line-height:1;letter-spacing:-.035em;color:var(--plum);white-space:nowrap;flex:0 0 auto}
 @media(max-width:1100px){
   .examples__grid{grid-template-columns:1fr;gap:18px;max-width:620px;margin:0 auto}
@@ -878,7 +877,7 @@ input[type="range"]::-moz-range-thumb{
   .example-card__location{font-size:15.5px}
   .example-card__text{font-size:16px}
   .example-card__price{font-size:28px}
-  .example-card__price-note{font-size:14px}
+  .example-card__price-label,.example-card__price-note{font-size:14px}
 }
 @media(max-width:380px){
   .example-card__foot{flex-direction:column;align-items:flex-start;gap:8px}
