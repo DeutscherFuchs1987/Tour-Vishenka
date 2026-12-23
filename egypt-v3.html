@@ -653,9 +653,11 @@ input[type="range"]::-moz-range-thumb{
 .example-card__location{display:flex;align-items:center;gap:8px;margin-bottom:14px;font-size:16px;font-weight:600;line-height:1.45;color:var(--plum-soft)}
 .example-card__location svg{width:18px;height:18px;color:var(--cherry);flex:0 0 auto}
 .example-card__text{font-size:16.5px;font-weight:500;line-height:1.55;letter-spacing:.005em;color:var(--plum-soft);margin-bottom:20px}
-.example-card__foot{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-top:auto;padding-top:18px;border-top:1px solid var(--line)}
-.example-card__price-label{font-size:13.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;line-height:1.3;color:var(--plum-soft)}
+.example-card__foot{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-top:auto;padding-top:18px;border-top:1px solid var(--line)}
+.example-card__price-label{padding-top:5px;font-size:13.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;line-height:1.3;color:var(--plum-soft)}
+.example-card__price-wrap{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
 .example-card__price{font-size:30px;font-weight:700;line-height:1;letter-spacing:-.035em;color:var(--plum);white-space:nowrap}
+.example-card__price-note{font-size:16px;font-weight:700;letter-spacing:.035em;line-height:1.2;text-transform:uppercase;color:var(--plum);white-space:nowrap}
 @media(max-width:1100px){
   .examples__grid{grid-template-columns:1fr;gap:18px;max-width:620px;margin:0 auto}
 }
@@ -668,9 +670,11 @@ input[type="range"]::-moz-range-thumb{
   .example-card__location{font-size:15.5px}
   .example-card__text{font-size:16px}
   .example-card__price{font-size:28px}
+  .example-card__price-note{font-size:15px}
 }
 @media(max-width:380px){
   .example-card__foot{flex-direction:column;align-items:flex-start;gap:6px}
+  .example-card__price-wrap{align-items:flex-start}
 }
 </style>
 <noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
@@ -720,18 +724,7 @@ body{padding-top:var(--demo-h)!important}
   <span class="demo-bar__label"><i aria-hidden="true"></i><span class="full">Демо-версии</span><span class="short">Демо</span></span>
   <nav class="demo-bar__nav">
     <a href="index.html">Основной</a>
-    <span class="demo-bar__sep" aria-hidden="true"></span>
-    <a href="thailand.html">Таиланд · 1</a>
-    <a href="thailand-v2.html">Таиланд · 2</a>
-    <a href="thailand-v3.html">Таиланд · 3</a>
-    <span class="demo-bar__sep" aria-hidden="true"></span>
-    <a href="egypt.html">Египет · 1</a>
-    <a href="egypt-v2.html">Египет · 2</a>
-    <a href="egypt-v3.html" class="is-active" aria-current="page">Египет · 3</a>
-    <span class="demo-bar__sep" aria-hidden="true"></span>
-    <a href="turkey.html">Турция · 1</a>
-    <a href="turkey-v2.html">Турция · 2</a>
-    <a href="turkey-v3.html">Турция · 3</a>
+    <a href="egypt-v3.html" class="is-active" aria-current="page">Египет 3</a>
   </nav>
 </div>
 <script>
@@ -814,7 +807,7 @@ body{padding-top:var(--demo-h)!important}
           <div class="hero__countdown" aria-label="Обратный отсчёт до вылета" aria-live="off">
             <span class="hero__countdown-label">До вылета</span>
             <div class="hero__countdown-cells">
-              <div class="hero__countdown-cell"><b id="cd-d">89</b><span>дней</span></div>
+              <div class="hero__countdown-cell"><b id="cd-d">88</b><span>дней</span></div>
               <div class="hero__countdown-cell"><b id="cd-h">00</b><span>часов</span></div>
               <div class="hero__countdown-cell"><b id="cd-m">00</b><span>минут</span></div>
               <div class="hero__countdown-cell"><b id="cd-s">00</b><span>секунд</span></div>
@@ -847,7 +840,10 @@ body{padding-top:var(--demo-h)!important}
             <p class="example-card__text">147 000 м² · реновация 2025 · 2 пляжа · аквапарк: 12 горок для взрослых и 10 для детей</p>
             <div class="example-card__foot">
               <span class="example-card__price-label">Стоимость тура</span>
-              <b class="example-card__price">201 300 ₽</b>
+              <div class="example-card__price-wrap">
+                <b class="example-card__price">201 300 ₽</b>
+                <span class="example-card__price-note">НА ДВОИХ ЧЕЛОВЕК</span>
+              </div>
             </div>
           </div>
         </article>
@@ -865,7 +861,10 @@ body{padding-top:var(--demo-h)!important}
             <p class="example-card__text">167 000 м² · пляж и понтон 250 м · 7 бассейнов · аквапарк: 5 горок для взрослых и 6 для детей</p>
             <div class="example-card__foot">
               <span class="example-card__price-label">Стоимость тура</span>
-              <b class="example-card__price">202 800 ₽</b>
+              <div class="example-card__price-wrap">
+                <b class="example-card__price">202 800 ₽</b>
+                <span class="example-card__price-note">НА ДВОИХ ЧЕЛОВЕК</span>
+              </div>
             </div>
           </div>
         </article>
@@ -883,7 +882,10 @@ body{padding-top:var(--demo-h)!important}
             <p class="example-card__text">40 000 м² · реновация 2025 · трансфер на 2 пляжа · аквапарк: 5 горок для взрослых и 5 для детей</p>
             <div class="example-card__foot">
               <span class="example-card__price-label">Стоимость тура</span>
-              <b class="example-card__price">211 400 ₽</b>
+              <div class="example-card__price-wrap">
+                <b class="example-card__price">211 400 ₽</b>
+                <span class="example-card__price-note">НА ДВОИХ ЧЕЛОВЕК</span>
+              </div>
             </div>
           </div>
         </article>
