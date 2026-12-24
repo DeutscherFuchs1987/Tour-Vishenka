@@ -927,7 +927,6 @@ input[type="range"]::-moz-range-thumb{
           <li><?= icon('calendar') ?><?= e($tourDateLabel) ?></li>
           <li><?= icon('moon') ?><?= e($nightsLabel) ?></li>
           <li><?= icon('plane') ?><?= e($tour['operator']) ?></li>
-          <li><?= icon('map-pin') ?><?= e($tour['place']) ?></li>
         </ul>
 
         <p class="hero__sub">
@@ -955,7 +954,6 @@ input[type="range"]::-moz-range-thumb{
             height="<?= (int)$tour['imageHeight'] ?>"
             fetchpriority="high"
           >
-          <span class="hero__sticker"><b><?= (int)$cashbackPercent ?>%</b><span>кэшбэк</span></span>
           <div class="hero__countdown" aria-label="Обратный отсчёт до вылета" aria-live="off">
             <span class="hero__countdown-label">До вылета</span>
             <div class="hero__countdown-cells">
