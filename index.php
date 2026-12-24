@@ -1,8 +1,8 @@
 <?php
 
-$channelUrl   = 'https://max.ru/id5503075509_biz/AaICV_H6Xnw';     // общий переход в MAX
-$communityUrl = 'https://max.ru/omsktur';                          // канал «Ехать Отдыхать» в MAX
-$calendarUrl  = 'https://max.ru/id5503075509_biz/AaIX4ufhCnk';     // туры и календарь вылетов
+$channelUrl   = 'https://max.ru/id5503075509_biz/AaJEktyRXPw';     // общий переход в MAX
+$communityUrl = 'https://max.ru/id5503075509_biz/AaJEktyRXPw';                          // канал «Ехать Отдыхать» в MAX
+$calendarUrl  = 'https://max.ru/id5503075509_biz/AaJEktyRXPw';     // туры и календарь вылетов
 $siteUrl      = 'https://www.omsktour.ru';
 $pageUrl      = 'https://www.omsktour.ru/turvishenka/';            // адрес этой страницы (для SEO/OG)
 $phoneDisplay = '+7 (3812) 43-38-38';
